@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Latein – Übungsset Johann (Abl. abs., Indefinitpronomen, Steigerung)</title>
+<style>
+  :root { --ink:#1A1A1A; --muted:#6B6666; --line:#D9D5D5; --accent:#460A46; --bg:#FAFAF8; --card:#FFFFFF; }
+  @media (prefers-color-scheme: dark) { :root { --ink:#EDEBEB; --muted:#A8A3A3; --line:#3A3737; --accent:#D6A6D6; --bg:#161515; --card:#1F1D1D; } }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: Arial, Helvetica, sans-serif; background:var(--bg); color:var(--ink); line-height:1.5; }
+  main { max-width: 720px; margin: 0 auto; padding: 24px 16px 48px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  .sub { color: var(--muted); font-size: 14px; margin: 0 0 16px; }
+  .progress { height: 8px; background: var(--line); border-radius: 999px; overflow: hidden; margin: 8px 0 20px; }
+  .progress > div { height: 100%; width: 0; background: var(--accent); transition: width .3s; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-bottom: 14px; }
+  .nr { color: var(--muted); font-size: 13px; margin-bottom: 4px; }
+  .thema { display:inline-block; font-size:12px; color:var(--accent); border:1px solid var(--accent); border-radius:999px; padding:1px 8px; margin-bottom:8px; }
+  .latein { font-style: italic; font-size: 17px; color: var(--accent); margin: 4px 0 10px; }
+  textarea { width: 100%; min-height: 60px; font: inherit; padding: 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
+  button { font: inherit; border-radius: 8px; border: 1px solid var(--accent); background: transparent; color: var(--accent); padding: 6px 12px; cursor: pointer; margin-top: 8px; }
+  .loesung { display:none; margin-top: 10px; padding: 10px; border-left: 3px solid var(--accent); background: var(--bg); border-radius: 6px; }
+  .loesung.show { display:block; }
+  .hinweis { color: var(--muted); font-size: 13px; margin-top: 6px; }
+  label.done { display:flex; align-items:center; gap:6px; font-size:14px; margin-top:8px; color: var(--muted); }
+  .ende { display:none; font-weight: bold; color: var(--accent); margin-top: 12px; }
+  .ende.show { display:block; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Latein – Übungsset</h1>
+  <p class="sub">15 Sätze · Ablativus absolutus, Indefinitpronomen und Steigerung. Übersetze zuerst selbst, dann zeige die Lösung. Die Antworten werden nicht gespeichert.</p>
+  <div class="progress"><div id="bar"></div></div>
+  <div id="liste"></div>
+  <p class="ende" id="ende">Geschafft! Alle 15 Sätze sind abgehakt.</p>
+</main>
+<script>
+const SAETZE = [
+  {t:"Abl. abs.", la:"Hostibus fugatis milites in urbem intraverunt.", de:"Nachdem die Feinde vertrieben worden waren, zogen die Soldaten in die Stadt ein.", gr:"PPP <i>fugatis</i> im Ablativ → Vorzeitigkeit. Der Abl. abs. wird wörtlich mit „nachdem … worden waren“ übersetzt."},
+  {t:"Abl. abs.", la:"Sole oriente pastores ad agros ierunt.", de:"Bei Sonnenaufgang gingen die Hirten aufs Feld.", gr:"PPA <i>oriente</i> im Ablativ → Gleichzeitigkeit („bei“, „während“)."},
+  {t:"Abl. abs.", la:"Imperatore duce copiae vicerunt.", de:"Unter der Führung des Feldherrn siegten die Truppen.", gr:"Nominaler Abl. abs.: Substantiv + Partizip <i>duce</i> (Substantiv, kein Partizip), übersetzt mit „unter der Führung“."},
+  {t:"Abl. abs.", la:"Puella, nuntio audito, domum cucurrit.", de:"Als das Mädchen die Nachricht gehört hatte, lief es nach Hause.", gr:"PPP <i>audito</i> → Vorzeitigkeit („als … gehört hatte“)."},
+  {t:"Abl. abs.", la:"Iulio consule legatus Romam venit.", de:"Unter dem Konsulat des Iulius kam ein Gesandter nach Rom.", gr:"Nominaler Abl. abs. mit <i>consule</i> (Substantiv) → Gleichzeitigkeit („unter dem Konsulat“)."},
+  {t:"Abl. abs.", la:"Multis rebus cognitis Caesar consilium cepit.", de:"Nachdem er vieles erfahren hatte, fasste Caesar einen Plan.", gr:"PPP <i>cognitis</i> → Vorzeitigkeit; das Subjekt des Abl. abs. ist nicht identisch mit dem Hauptsatz-Subjekt, bleibt aber in dieser Übersetzung implizit."},
+  {t:"Indefinitpronomen", la:"Si quis venerit, nuntiabit.", de:"Wenn jemand kommt, wird er es melden.", gr:"<i>quis</i> nach <i>si</i> ist die Kurzform des Indefinitpronomens (ohne Präfix <i>ali-</i>)."},
+  {t:"Indefinitpronomen", la:"Aliquis ad nos venit.", de:"Irgendjemand kommt zu uns.", gr:"<i>aliquis</i> ist das Indefinitpronomen „irgendjemand“. Im Satz steht die Langform."},
+  {t:"Steigerung", la:"Nullum oraculum clarius erat oraculo Apollinis.", de:"Kein Orakel war berühmter als das des Apollo.", gr:"Komparativ <i>clarius</i> mit Ablativ des Vergleichs <i>oraculo Apollinis</i> (ohne <i>quam</i>)."},
+  {t:"Steigerung", la:"Hic mons altior est quam ille.", de:"Dieser Berg ist höher als jener.", gr:"Komparativ mit <i>quam</i> (Vergleich mit Nominativ). Die Form <i>altior</i> ist der Komparativ zu <i>altus</i>."},
+  {t:"Steigerung", la:"Consul clarissimus Romae erat.", de:"Der berühmteste Konsul war in Rom.", gr:"Superlativ <i>clarissimus</i> → „der berühmteste“. Der Superlativ wird mit dem Bezugswort gleich dekliniert."},
+  {t:"Indefinitpronomen", la:"Si quid dixerit, audiemus.", de:"Wenn er etwas sagt, werden wir zuhören.", gr:"<i>quid</i> nach <i>si</i> (Kurzform von <i>aliquid</i>), Futur bei <i>audiemus</i>."},
+  {t:"Abl. abs.", la:"Hannibal, Italia occupata, Romam non petivit.", de:"Nachdem Hannibal Italien besetzt hatte, griff er Rom nicht an.", gr:"PPP <i>occupata</i> → Vorzeitigkeit; das Substantiv <i>Italia</i> ist das Subjekt des Abl. abs."},
+  {t:"Abl. abs.", la:"Cives, ut urbem defenderent, arma sumpserunt.", de:"Damit die Bürger die Stadt verteidigten, ergriffen sie die Waffen.", gr:"<i>ut</i> + Konjunktiv → Finalsatz („damit“), kein Abl. abs.; Vergleich mit dem Abl. abs. zur Unterscheidung."},
+  {t:"Abl. abs.", la:"Patre vivo filius nihil timebat.", de:"Zu Lebzeiten des Vaters fürchtete der Sohn nichts.", gr:"Nominaler Abl. abs. mit <i>vivo</i> → Gleichzeitigkeit („zu Lebzeiten“)."}
+];
+const liste = document.getElementById('liste');
+const bar = document.getElementById('bar');
+const ende = document.getElementById('ende');
+SAETZE.forEach((s, i) => {
+  const d = document.createElement('div');
+  d.className = 'card';
+  d.innerHTML = `
+    <div class="nr">Satz ${i+1}</div>
+    <span class="thema">${s.t}</span>
+    <div class="latein">${s.la}</div>
+    <textarea placeholder="Deine Übersetzung …"></textarea>
+    <button class="zeigen">Lösung zeigen</button>
+    <div class="loesung"><div>${s.de}</div><div class="hinweis">${s.gr}</div></div>
+    <label class="done"><input type="checkbox"> erledigt</label>`;
+  d.querySelector('.zeigen').addEventListener('click', () => d.querySelector('.loesung').classList.toggle('show'));
+  d.querySelector('input[type=checkbox]').addEventListener('change', () => {
+    const fertig = document.querySelectorAll('input[type=checkbox]:checked').length;
+    bar.style.width = (fertig / SAETZE.length * 100) + '%';
+    ende.classList.toggle('show', fertig === SAETZE.length);
+  });
+  liste.appendChild(d);
+});
+</script>
+</body>
+</html>
