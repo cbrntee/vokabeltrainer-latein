@@ -72,7 +72,11 @@ Grammatik- und Übersetzungsaufgaben lassen sich aus einem Foto nicht zuverläss
 
 ## Fortschritt
 
-Der Lernstand (Boxen, Wiederholungstermine), der Wochenplan, das Fehlerheft und die eigenen Eingaben werden im Browser gespeichert (`localStorage`). Er gilt pro Gerät und Browser und wird nicht ins Repo geschrieben.
+Der Lernstand (Boxen, Wiederholungstermine), der Wochenplan, die Übersetzungseingaben und die eigenen Vokabeln werden im Browser gespeichert (`localStorage`). Er gilt pro Gerät und Browser und wird nicht ins Repo geschrieben.
+
+## Fehlerheft
+
+Das Fehlerheft wird **von Hand auf Papier** geführt und ist nicht Teil der Plattform. Nach jeder Arbeit Fehler mit Originalsatz, falscher Lösung, richtiger Lösung und Grund notieren und daraus die Aufgaben für den Wochenplan ableiten.
 
 ## Hinweis zum Repo
 

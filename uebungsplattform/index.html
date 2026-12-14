@@ -50,7 +50,7 @@ label.chk{display:flex;gap:8px;align-items:flex-start;margin:6px 0;cursor:pointe
 <body>
 <header>
   <h1>Latein-Übungsplattform</h1>
-  <p>Vokabeln, Grammatik, Übersetzungen. Neue Inhalte kommen über <code>data/</code> oder über „Neu aufnehmen“.</p>
+  <p>Vokabeln, Grammatik, Übersetzungen. Das Fehlerheft wird von Hand auf Papier geführt. Neue Inhalte kommen über <code>data/</code> oder über „Neu aufnehmen“.</p>
 </header>
 <nav>
   <button class="on" data-tab="vok">Vokabeln</button>
@@ -59,7 +59,6 @@ label.chk{display:flex;gap:8px;align-items:flex-start;margin:6px 0;cursor:pointe
   <button data-tab="text">Texte</button>
   <button data-tab="neu">Neu aufnehmen</button>
   <button data-tab="plan">Wochenplan</button>
-  <button data-tab="fehler">Fehlerheft</button>
 </nav>
 <main>
 
@@ -137,22 +136,7 @@ label.chk{display:flex;gap:8px;align-items:flex-start;margin:6px 0;cursor:pointe
   </div>
 </section>
 
-<!-- FEHLERHEFT -->
-<section id="fehler">
-  <div class="card">
-    <h2>Fehlerheft</h2>
-    <p class="muted">Jeden Fehler notieren: Originalsatz, falsche Lösung, richtige Lösung und Grund.</p>
-    <input type="text" id="fAufgabe" placeholder="Aufgabe, z. B. Übersetzung Satz 3">
-    <div style="height:6px"></div>
-    <input type="text" id="fFalsch" placeholder="Falsch geschrieben / übersetzt">
-    <div style="height:6px"></div>
-    <input type="text" id="fRichtig" placeholder="Richtig">
-    <div style="height:6px"></div>
-    <input type="text" id="fGrund" placeholder="Grund">
-    <div style="margin-top:8px"><button class="act" id="fAdd">Eintrag hinzufügen</button></div>
-    <div id="fList" style="margin-top:14px"></div>
-  </div>
-</section>
+<!-- Fehlerheft wird von Hand auf Papier geführt -->
 
 </main>
 
@@ -492,7 +476,7 @@ const PLAN = [
  ["Sobald der Stoff feststeht","Neue Vokabeln über „Neu aufnehmen“ ergänzen, zwei Übersetzungssätze je Lektion"],
  ["12.–18.01.","Wöchentlicher Mini-Test: 10 Vokabeln inkl. Stammformen"],
  ["19.–22.01.","Probe-Schulaufgabe: 45 Minuten, Übersetzung plus Textverständnis"],
- ["23.–25.01.","Fehler der Probe im Fehlerheft nacharbeiten"],
+ ["23.–25.01.","Fehler der Probe im handgeführten Fehlerheft (Papier) nacharbeiten"],
  ["26.01.2027","Schulaufgabe"]
 ];
 function renderPlan(){
@@ -503,26 +487,9 @@ function renderPlan(){
   $('#countdown').textContent = days > 0 ? `Noch ${days} Tage bis zur Schulaufgabe am 26.01.2027.` : 'Die Schulaufgabe ist heute oder liegt in der Vergangenheit.';
 }
 
-/* ---------- Fehlerheft ---------- */
-let fehler = load('lat_fehler', []);
-function renderFehler(){
-  const box = $('#fList');
-  if(!fehler.length){ box.innerHTML = '<p class="muted">Noch keine Einträge.</p>'; return; }
-  box.innerHTML = fehler.map((f,i) => `<div class="entry"><div class="row"><strong>${esc(f.aufgabe || '(ohne Aufgabe)')}</strong><button class="ghost" data-del="${i}" style="padding:3px 10px">Löschen</button></div>
-    <div class="muted">Falsch: ${esc(f.falsch)}</div><div class="muted">Richtig: ${esc(f.richtig)}${f.grund ? ' – Grund: ' + esc(f.grund) : ''}</div></div>`).join('');
-  box.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { fehler.splice(Number(b.dataset.del), 1); save('lat_fehler', fehler); renderFehler(); });
-}
-$('#fAdd').onclick = () => {
-  const f = {aufgabe:$('#fAufgabe').value.trim(), falsch:$('#fFalsch').value.trim(), richtig:$('#fRichtig').value.trim(), grund:$('#fGrund').value.trim()};
-  if(!f.falsch && !f.richtig) return;
-  fehler.unshift(f); save('lat_fehler', fehler);
-  ['fAufgabe','fFalsch','fRichtig','fGrund'].forEach(id => $('#' + id).value = '');
-  renderFehler();
-};
-
 /* ---------- Start ---------- */
 function initAll(){
-  initVocab(); initGrammar(); initTrans(); initTexte(); initNeu(); renderPlan(); renderFehler();
+  initVocab(); initGrammar(); initTrans(); initTexte(); initNeu(); renderPlan();
 }
 loadData().catch(() => {
   document.querySelector('main').insertAdjacentHTML('afterbegin', '<div class="card"><strong>Die Daten konnten nicht geladen werden.</strong><p class="muted">Bitte über GitHub Pages oder einen lokalen Webserver öffnen (z. B. <code>python3 -m http.server</code>), nicht per Doppelklick auf die Datei.</p></div>');
