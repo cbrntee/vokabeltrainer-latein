@@ -1,0 +1,986 @@
+[
+ {
+  "id": "id-deletis",
+  "kategorie": "partizip",
+  "typ": "auswahl",
+  "frage": "Welches Partizip steckt in „deletis“?",
+  "optionen": [
+   "PPP (Partizip Perfekt Passiv)",
+   "PPA (Partizip Präsens Aktiv)"
+  ],
+  "loesung": "PPP (Partizip Perfekt Passiv)",
+  "erklaerung": "PPP endet auf -us/-a/-um, im Ablativ auf -o (Sg.) und -is (Pl.); Übersetzung: nachdem … worden waren."
+ },
+ {
+  "id": "id-coniectis",
+  "kategorie": "partizip",
+  "typ": "auswahl",
+  "frage": "Welches Partizip steckt in „coniectis“?",
+  "optionen": [
+   "PPP (Partizip Perfekt Passiv)",
+   "PPA (Partizip Präsens Aktiv)"
+  ],
+  "loesung": "PPP (Partizip Perfekt Passiv)",
+  "erklaerung": "PPP endet auf -us/-a/-um, im Ablativ auf -o (Sg.) und -is (Pl.); Übersetzung: nachdem … worden waren."
+ },
+ {
+  "id": "id-dictis",
+  "kategorie": "partizip",
+  "typ": "auswahl",
+  "frage": "Welches Partizip steckt in „dictis“?",
+  "optionen": [
+   "PPP (Partizip Perfekt Passiv)",
+   "PPA (Partizip Präsens Aktiv)"
+  ],
+  "loesung": "PPP (Partizip Perfekt Passiv)",
+  "erklaerung": "PPP endet auf -us/-a/-um, im Ablativ auf -o (Sg.) und -is (Pl.); Übersetzung: nachdem … worden waren."
+ },
+ {
+  "id": "id-missis",
+  "kategorie": "partizip",
+  "typ": "auswahl",
+  "frage": "Welches Partizip steckt in „missis“?",
+  "optionen": [
+   "PPP (Partizip Perfekt Passiv)",
+   "PPA (Partizip Präsens Aktiv)"
+  ],
+  "loesung": "PPP (Partizip Perfekt Passiv)",
+  "erklaerung": "PPP endet auf -us/-a/-um, im Ablativ auf -o (Sg.) und -is (Pl.); Übersetzung: nachdem … worden waren."
+ },
+ {
+  "id": "id-exeunte",
+  "kategorie": "partizip",
+  "typ": "auswahl",
+  "frage": "Welches Partizip steckt in „exeunte“?",
+  "optionen": [
+   "PPP (Partizip Perfekt Passiv)",
+   "PPA (Partizip Präsens Aktiv)"
+  ],
+  "loesung": "PPA (Partizip Präsens Aktiv)",
+  "erklaerung": "PPA endet auf -ns bzw. -nte; Übersetzung: gehend, während … ."
+ },
+ {
+  "id": "id-laudante",
+  "kategorie": "partizip",
+  "typ": "auswahl",
+  "frage": "Welches Partizip steckt in „laudante“?",
+  "optionen": [
+   "PPP (Partizip Perfekt Passiv)",
+   "PPA (Partizip Präsens Aktiv)"
+  ],
+  "loesung": "PPA (Partizip Präsens Aktiv)",
+  "erklaerung": "PPA endet auf -ns bzw. -nte; Übersetzung: gehend, während … ."
+ },
+ {
+  "id": "id-monente",
+  "kategorie": "partizip",
+  "typ": "auswahl",
+  "frage": "Welches Partizip steckt in „monente“?",
+  "optionen": [
+   "PPP (Partizip Perfekt Passiv)",
+   "PPA (Partizip Präsens Aktiv)"
+  ],
+  "loesung": "PPA (Partizip Präsens Aktiv)",
+  "erklaerung": "PPA endet auf -ns bzw. -nte; Übersetzung: gehend, während … ."
+ },
+ {
+  "id": "id-capiente",
+  "kategorie": "partizip",
+  "typ": "auswahl",
+  "frage": "Welches Partizip steckt in „capiente“?",
+  "optionen": [
+   "PPP (Partizip Perfekt Passiv)",
+   "PPA (Partizip Präsens Aktiv)"
+  ],
+  "loesung": "PPA (Partizip Präsens Aktiv)",
+  "erklaerung": "PPA endet auf -ns bzw. -nte; Übersetzung: gehend, während … ."
+ },
+ {
+  "id": "ablsg-deleo",
+  "kategorie": "partizip",
+  "typ": "text",
+  "frage": "PPP von „deleo“ im Ablativ Singular",
+  "loesung": "deleto",
+  "erklaerung": "deletus → Abl. Sg. deleto (nachdem … worden war)"
+ },
+ {
+  "id": "ablpl-deleo",
+  "kategorie": "partizip",
+  "typ": "text",
+  "frage": "PPP von „deleo“ im Ablativ Plural",
+  "loesung": "deletis",
+  "erklaerung": "deletus → Abl. Pl. deletis"
+ },
+ {
+  "id": "ablsg-dico",
+  "kategorie": "partizip",
+  "typ": "text",
+  "frage": "PPP von „dico“ im Ablativ Singular",
+  "loesung": "dicto",
+  "erklaerung": "dictus → Abl. Sg. dicto (nachdem … worden war)"
+ },
+ {
+  "id": "ablpl-dico",
+  "kategorie": "partizip",
+  "typ": "text",
+  "frage": "PPP von „dico“ im Ablativ Plural",
+  "loesung": "dictis",
+  "erklaerung": "dictus → Abl. Pl. dictis"
+ },
+ {
+  "id": "ablsg-conicio",
+  "kategorie": "partizip",
+  "typ": "text",
+  "frage": "PPP von „conicio“ im Ablativ Singular",
+  "loesung": "coniecto",
+  "erklaerung": "coniectus → Abl. Sg. coniecto (nachdem … worden war)"
+ },
+ {
+  "id": "ablpl-conicio",
+  "kategorie": "partizip",
+  "typ": "text",
+  "frage": "PPP von „conicio“ im Ablativ Plural",
+  "loesung": "coniectis",
+  "erklaerung": "coniectus → Abl. Pl. coniectis"
+ },
+ {
+  "id": "ablsg-mitto",
+  "kategorie": "partizip",
+  "typ": "text",
+  "frage": "PPP von „mitto“ im Ablativ Singular",
+  "loesung": "misso",
+  "erklaerung": "missus → Abl. Sg. misso (nachdem … worden war)"
+ },
+ {
+  "id": "ablpl-mitto",
+  "kategorie": "partizip",
+  "typ": "text",
+  "frage": "PPP von „mitto“ im Ablativ Plural",
+  "loesung": "missis",
+  "erklaerung": "missus → Abl. Pl. missis"
+ },
+ {
+  "id": "ablsg-facio",
+  "kategorie": "partizip",
+  "typ": "text",
+  "frage": "PPP von „facio“ im Ablativ Singular",
+  "loesung": "facto",
+  "erklaerung": "factus → Abl. Sg. facto (nachdem … worden war)"
+ },
+ {
+  "id": "ablpl-facio",
+  "kategorie": "partizip",
+  "typ": "text",
+  "frage": "PPP von „facio“ im Ablativ Plural",
+  "loesung": "factis",
+  "erklaerung": "factus → Abl. Pl. factis"
+ },
+ {
+  "id": "ablsg-audio",
+  "kategorie": "partizip",
+  "typ": "text",
+  "frage": "PPP von „audio“ im Ablativ Singular",
+  "loesung": "audito",
+  "erklaerung": "auditus → Abl. Sg. audito (nachdem … worden war)"
+ },
+ {
+  "id": "ablpl-audio",
+  "kategorie": "partizip",
+  "typ": "text",
+  "frage": "PPP von „audio“ im Ablativ Plural",
+  "loesung": "auditis",
+  "erklaerung": "auditus → Abl. Pl. auditis"
+ },
+ {
+  "id": "ablsg-capio",
+  "kategorie": "partizip",
+  "typ": "text",
+  "frage": "PPP von „capio“ im Ablativ Singular",
+  "loesung": "capto",
+  "erklaerung": "captus → Abl. Sg. capto (nachdem … worden war)"
+ },
+ {
+  "id": "ablpl-capio",
+  "kategorie": "partizip",
+  "typ": "text",
+  "frage": "PPP von „capio“ im Ablativ Plural",
+  "loesung": "captis",
+  "erklaerung": "captus → Abl. Pl. captis"
+ },
+ {
+  "id": "ablsg-video",
+  "kategorie": "partizip",
+  "typ": "text",
+  "frage": "PPP von „video“ im Ablativ Singular",
+  "loesung": "viso",
+  "erklaerung": "visus → Abl. Sg. viso (nachdem … worden war)"
+ },
+ {
+  "id": "ablpl-video",
+  "kategorie": "partizip",
+  "typ": "text",
+  "frage": "PPP von „video“ im Ablativ Plural",
+  "loesung": "visis",
+  "erklaerung": "visus → Abl. Pl. visis"
+ },
+ {
+  "id": "ppa-laudare",
+  "kategorie": "partizip",
+  "typ": "text",
+  "frage": "PPA von „laudare“ im Ablativ Singular",
+  "loesung": "laudante",
+  "erklaerung": "PPA im Ablativ Sg.: -nte (laudante)"
+ },
+ {
+  "id": "ppa-monere",
+  "kategorie": "partizip",
+  "typ": "text",
+  "frage": "PPA von „monere“ im Ablativ Singular",
+  "loesung": "monente",
+  "erklaerung": "PPA im Ablativ Sg.: -nte (monente)"
+ },
+ {
+  "id": "ppa-regere",
+  "kategorie": "partizip",
+  "typ": "text",
+  "frage": "PPA von „regere“ im Ablativ Singular",
+  "loesung": "regente",
+  "erklaerung": "PPA im Ablativ Sg.: -nte (regente)"
+ },
+ {
+  "id": "ppa-capere",
+  "kategorie": "partizip",
+  "typ": "text",
+  "frage": "PPA von „capere“ im Ablativ Singular",
+  "loesung": "capiente",
+  "erklaerung": "PPA im Ablativ Sg.: -nte (capiente)"
+ },
+ {
+  "id": "ppa-audire",
+  "kategorie": "partizip",
+  "typ": "text",
+  "frage": "PPA von „audire“ im Ablativ Singular",
+  "loesung": "audiente",
+  "erklaerung": "PPA im Ablativ Sg.: -nte (audiente)"
+ },
+ {
+  "id": "ppa-exire",
+  "kategorie": "partizip",
+  "typ": "text",
+  "frage": "PPA von „exire“ im Ablativ Singular",
+  "loesung": "exeunte",
+  "erklaerung": "PPA im Ablativ Sg.: -nte (exeunte)"
+ },
+ {
+  "id": "kas-Persarum",
+  "kategorie": "kasus",
+  "typ": "auswahl",
+  "frage": "Welchen Kasus hat „Persarum“ in seinem Satz?",
+  "optionen": [
+   "Genitiv Plural",
+   "Akkusativ Plural",
+   "Dativ Singular",
+   "Nominativ Plural"
+  ],
+  "loesung": "Genitiv Plural",
+  "erklaerung": "„Persarum“ steht als Genitiv Plural."
+ },
+ {
+  "id": "kas-exercitum",
+  "kategorie": "kasus",
+  "typ": "auswahl",
+  "frage": "Welchen Kasus hat „exercitum“ in seinem Satz?",
+  "optionen": [
+   "Akkusativ Singular",
+   "Ablativ Singular",
+   "Nominativ Singular",
+   "Genitiv Singular"
+  ],
+  "loesung": "Akkusativ Singular",
+  "erklaerung": "„exercitum“ steht als Akkusativ Singular."
+ },
+ {
+  "id": "kas-invito",
+  "kategorie": "kasus",
+  "typ": "auswahl",
+  "frage": "Welchen Kasus hat „invito“ in seinem Satz?",
+  "optionen": [
+   "Ablativ Singular",
+   "Akkusativ Singular",
+   "Dativ Singular",
+   "Genitiv Plural"
+  ],
+  "loesung": "Ablativ Singular",
+  "erklaerung": "„invito“ steht als Ablativ Singular."
+ },
+ {
+  "id": "kas-pontis",
+  "kategorie": "kasus",
+  "typ": "auswahl",
+  "frage": "Welchen Kasus hat „pontis“ in seinem Satz?",
+  "optionen": [
+   "Genitiv Singular",
+   "Nominativ Plural",
+   "Dativ Singular",
+   "Akkusativ Plural"
+  ],
+  "loesung": "Genitiv Singular",
+  "erklaerung": "„pontis“ steht als Genitiv Singular."
+ },
+ {
+  "id": "kas-regnum",
+  "kategorie": "kasus",
+  "typ": "auswahl",
+  "frage": "Welchen Kasus hat „regnum“ in seinem Satz?",
+  "optionen": [
+   "Akkusativ Singular",
+   "Genitiv Plural",
+   "Nominativ Plural",
+   "Ablativ Singular"
+  ],
+  "loesung": "Akkusativ Singular",
+  "erklaerung": "„regnum“ steht als Akkusativ Singular."
+ },
+ {
+  "id": "kas-Asiae",
+  "kategorie": "kasus",
+  "typ": "auswahl",
+  "frage": "Welchen Kasus hat „Asiae“ in seinem Satz?",
+  "optionen": [
+   "Genitiv Singular",
+   "Dativ Singular",
+   "Nominativ Plural",
+   "Akkusativ Plural"
+  ],
+  "loesung": "Genitiv Singular",
+  "erklaerung": "„Asiae“ steht als Genitiv Singular."
+ },
+ {
+  "id": "gen-imperium",
+  "kategorie": "kasus",
+  "typ": "text",
+  "frage": "Genitiv Singular von „imperium“",
+  "loesung": "imperii",
+  "erklaerung": "imperium → imperii"
+ },
+ {
+  "id": "gen-donum",
+  "kategorie": "kasus",
+  "typ": "text",
+  "frage": "Genitiv Singular von „donum“",
+  "loesung": "doni",
+  "erklaerung": "donum → doni"
+ },
+ {
+  "id": "gen-puer",
+  "kategorie": "kasus",
+  "typ": "text",
+  "frage": "Genitiv Singular von „puer“",
+  "loesung": "pueri",
+  "erklaerung": "puer → pueri"
+ },
+ {
+  "id": "gen-consilium",
+  "kategorie": "kasus",
+  "typ": "text",
+  "frage": "Genitiv Singular von „consilium“",
+  "loesung": "consilii",
+  "erklaerung": "consilium → consilii"
+ },
+ {
+  "id": "gen-oppidum",
+  "kategorie": "kasus",
+  "typ": "text",
+  "frage": "Genitiv Singular von „oppidum“",
+  "loesung": "oppidi",
+  "erklaerung": "oppidum → oppidi"
+ },
+ {
+  "id": "gen-regnum",
+  "kategorie": "kasus",
+  "typ": "text",
+  "frage": "Genitiv Singular von „regnum“",
+  "loesung": "regni",
+  "erklaerung": "regnum → regni"
+ },
+ {
+  "id": "gen-ludus",
+  "kategorie": "kasus",
+  "typ": "text",
+  "frage": "Genitiv Singular von „ludus“",
+  "loesung": "ludi",
+  "erklaerung": "ludus → ludi"
+ },
+ {
+  "id": "gen-auctor",
+  "kategorie": "kasus",
+  "typ": "text",
+  "frage": "Genitiv Singular von „auctor“",
+  "loesung": "auctoris",
+  "erklaerung": "auctor → auctoris"
+ },
+ {
+  "id": "gen-ira",
+  "kategorie": "kasus",
+  "typ": "text",
+  "frage": "Genitiv Singular von „ira“",
+  "loesung": "irae",
+  "erklaerung": "ira → irae"
+ },
+ {
+  "id": "gen-exercitus",
+  "kategorie": "kasus",
+  "typ": "text",
+  "frage": "Genitiv Singular von „exercitus“",
+  "loesung": "exercitus",
+  "erklaerung": "exercitus → exercitus"
+ },
+ {
+  "id": "gen-Persae",
+  "kategorie": "kasus",
+  "typ": "text",
+  "frage": "Genitiv Plural von „Persae“",
+  "loesung": "Persarum",
+  "erklaerung": "Persae → Persarum"
+ },
+ {
+  "id": "pf-laudare-0",
+  "kategorie": "tempus",
+  "typ": "text",
+  "frage": "laudare – Perfekt, 1. Sg.",
+  "loesung": "laudavi",
+  "erklaerung": "laudare: laudavi, laudavisti, laudavit, laudavimus, laudavistis, laudaverunt"
+ },
+ {
+  "id": "pf-laudare-1",
+  "kategorie": "tempus",
+  "typ": "text",
+  "frage": "laudare – Perfekt, 2. Sg.",
+  "loesung": "laudavisti",
+  "erklaerung": "laudare: laudavi, laudavisti, laudavit, laudavimus, laudavistis, laudaverunt"
+ },
+ {
+  "id": "pf-laudare-2",
+  "kategorie": "tempus",
+  "typ": "text",
+  "frage": "laudare – Perfekt, 3. Sg.",
+  "loesung": "laudavit",
+  "erklaerung": "laudare: laudavi, laudavisti, laudavit, laudavimus, laudavistis, laudaverunt"
+ },
+ {
+  "id": "pf-laudare-3",
+  "kategorie": "tempus",
+  "typ": "text",
+  "frage": "laudare – Perfekt, 1. Pl.",
+  "loesung": "laudavimus",
+  "erklaerung": "laudare: laudavi, laudavisti, laudavit, laudavimus, laudavistis, laudaverunt"
+ },
+ {
+  "id": "pf-laudare-4",
+  "kategorie": "tempus",
+  "typ": "text",
+  "frage": "laudare – Perfekt, 2. Pl.",
+  "loesung": "laudavistis",
+  "erklaerung": "laudare: laudavi, laudavisti, laudavit, laudavimus, laudavistis, laudaverunt"
+ },
+ {
+  "id": "pf-laudare-5",
+  "kategorie": "tempus",
+  "typ": "text",
+  "frage": "laudare – Perfekt, 3. Pl.",
+  "loesung": "laudaverunt",
+  "erklaerung": "laudare: laudavi, laudavisti, laudavit, laudavimus, laudavistis, laudaverunt"
+ },
+ {
+  "id": "pf-manere-0",
+  "kategorie": "tempus",
+  "typ": "text",
+  "frage": "manere – Perfekt, 1. Sg.",
+  "loesung": "mansi",
+  "erklaerung": "manere: mansi, mansisti, mansit, mansimus, mansistis, manserunt"
+ },
+ {
+  "id": "pf-manere-1",
+  "kategorie": "tempus",
+  "typ": "text",
+  "frage": "manere – Perfekt, 2. Sg.",
+  "loesung": "mansisti",
+  "erklaerung": "manere: mansi, mansisti, mansit, mansimus, mansistis, manserunt"
+ },
+ {
+  "id": "pf-manere-2",
+  "kategorie": "tempus",
+  "typ": "text",
+  "frage": "manere – Perfekt, 3. Sg.",
+  "loesung": "mansit",
+  "erklaerung": "manere: mansi, mansisti, mansit, mansimus, mansistis, manserunt"
+ },
+ {
+  "id": "pf-manere-3",
+  "kategorie": "tempus",
+  "typ": "text",
+  "frage": "manere – Perfekt, 1. Pl.",
+  "loesung": "mansimus",
+  "erklaerung": "manere: mansi, mansisti, mansit, mansimus, mansistis, manserunt"
+ },
+ {
+  "id": "pf-manere-4",
+  "kategorie": "tempus",
+  "typ": "text",
+  "frage": "manere – Perfekt, 2. Pl.",
+  "loesung": "mansistis",
+  "erklaerung": "manere: mansi, mansisti, mansit, mansimus, mansistis, manserunt"
+ },
+ {
+  "id": "pf-manere-5",
+  "kategorie": "tempus",
+  "typ": "text",
+  "frage": "manere – Perfekt, 3. Pl.",
+  "loesung": "manserunt",
+  "erklaerung": "manere: mansi, mansisti, mansit, mansimus, mansistis, manserunt"
+ },
+ {
+  "id": "pf-invenire-0",
+  "kategorie": "tempus",
+  "typ": "text",
+  "frage": "invenire – Perfekt, 1. Sg.",
+  "loesung": "inveni",
+  "erklaerung": "invenire: inveni, invenisti, invenit, invenimus, invenistis, invenerunt"
+ },
+ {
+  "id": "pf-invenire-1",
+  "kategorie": "tempus",
+  "typ": "text",
+  "frage": "invenire – Perfekt, 2. Sg.",
+  "loesung": "invenisti",
+  "erklaerung": "invenire: inveni, invenisti, invenit, invenimus, invenistis, invenerunt"
+ },
+ {
+  "id": "pf-invenire-2",
+  "kategorie": "tempus",
+  "typ": "text",
+  "frage": "invenire – Perfekt, 3. Sg.",
+  "loesung": "invenit",
+  "erklaerung": "invenire: inveni, invenisti, invenit, invenimus, invenistis, invenerunt"
+ },
+ {
+  "id": "pf-invenire-3",
+  "kategorie": "tempus",
+  "typ": "text",
+  "frage": "invenire – Perfekt, 1. Pl.",
+  "loesung": "invenimus",
+  "erklaerung": "invenire: inveni, invenisti, invenit, invenimus, invenistis, invenerunt"
+ },
+ {
+  "id": "pf-invenire-4",
+  "kategorie": "tempus",
+  "typ": "text",
+  "frage": "invenire – Perfekt, 2. Pl.",
+  "loesung": "invenistis",
+  "erklaerung": "invenire: inveni, invenisti, invenit, invenimus, invenistis, invenerunt"
+ },
+ {
+  "id": "pf-invenire-5",
+  "kategorie": "tempus",
+  "typ": "text",
+  "frage": "invenire – Perfekt, 3. Pl.",
+  "loesung": "invenerunt",
+  "erklaerung": "invenire: inveni, invenisti, invenit, invenimus, invenistis, invenerunt"
+ },
+ {
+  "id": "pf-cognoscere-0",
+  "kategorie": "tempus",
+  "typ": "text",
+  "frage": "cognoscere – Perfekt, 1. Sg.",
+  "loesung": "cognovi",
+  "erklaerung": "cognoscere: cognovi, cognovisti, cognovit, cognovimus, cognovistis, cognoverunt"
+ },
+ {
+  "id": "pf-cognoscere-1",
+  "kategorie": "tempus",
+  "typ": "text",
+  "frage": "cognoscere – Perfekt, 2. Sg.",
+  "loesung": "cognovisti",
+  "erklaerung": "cognoscere: cognovi, cognovisti, cognovit, cognovimus, cognovistis, cognoverunt"
+ },
+ {
+  "id": "pf-cognoscere-2",
+  "kategorie": "tempus",
+  "typ": "text",
+  "frage": "cognoscere – Perfekt, 3. Sg.",
+  "loesung": "cognovit",
+  "erklaerung": "cognoscere: cognovi, cognovisti, cognovit, cognovimus, cognovistis, cognoverunt"
+ },
+ {
+  "id": "pf-cognoscere-3",
+  "kategorie": "tempus",
+  "typ": "text",
+  "frage": "cognoscere – Perfekt, 1. Pl.",
+  "loesung": "cognovimus",
+  "erklaerung": "cognoscere: cognovi, cognovisti, cognovit, cognovimus, cognovistis, cognoverunt"
+ },
+ {
+  "id": "pf-cognoscere-4",
+  "kategorie": "tempus",
+  "typ": "text",
+  "frage": "cognoscere – Perfekt, 2. Pl.",
+  "loesung": "cognovistis",
+  "erklaerung": "cognoscere: cognovi, cognovisti, cognovit, cognovimus, cognovistis, cognoverunt"
+ },
+ {
+  "id": "pf-cognoscere-5",
+  "kategorie": "tempus",
+  "typ": "text",
+  "frage": "cognoscere – Perfekt, 3. Pl.",
+  "loesung": "cognoverunt",
+  "erklaerung": "cognoscere: cognovi, cognovisti, cognovit, cognovimus, cognovistis, cognoverunt"
+ },
+ {
+  "id": "pf-decernere-0",
+  "kategorie": "tempus",
+  "typ": "text",
+  "frage": "decernere – Perfekt, 1. Sg.",
+  "loesung": "decrevi",
+  "erklaerung": "decernere: decrevi, decrevisti, decrevit, decrevimus, decrevistis, decreverunt"
+ },
+ {
+  "id": "pf-decernere-1",
+  "kategorie": "tempus",
+  "typ": "text",
+  "frage": "decernere – Perfekt, 2. Sg.",
+  "loesung": "decrevisti",
+  "erklaerung": "decernere: decrevi, decrevisti, decrevit, decrevimus, decrevistis, decreverunt"
+ },
+ {
+  "id": "pf-decernere-2",
+  "kategorie": "tempus",
+  "typ": "text",
+  "frage": "decernere – Perfekt, 3. Sg.",
+  "loesung": "decrevit",
+  "erklaerung": "decernere: decrevi, decrevisti, decrevit, decrevimus, decrevistis, decreverunt"
+ },
+ {
+  "id": "pf-decernere-3",
+  "kategorie": "tempus",
+  "typ": "text",
+  "frage": "decernere – Perfekt, 1. Pl.",
+  "loesung": "decrevimus",
+  "erklaerung": "decernere: decrevi, decrevisti, decrevit, decrevimus, decrevistis, decreverunt"
+ },
+ {
+  "id": "pf-decernere-4",
+  "kategorie": "tempus",
+  "typ": "text",
+  "frage": "decernere – Perfekt, 2. Pl.",
+  "loesung": "decrevistis",
+  "erklaerung": "decernere: decrevi, decrevisti, decrevit, decrevimus, decrevistis, decreverunt"
+ },
+ {
+  "id": "pf-decernere-5",
+  "kategorie": "tempus",
+  "typ": "text",
+  "frage": "decernere – Perfekt, 3. Pl.",
+  "loesung": "decreverunt",
+  "erklaerung": "decernere: decrevi, decrevisti, decrevit, decrevimus, decrevistis, decreverunt"
+ },
+ {
+  "id": "pf-monere-0",
+  "kategorie": "tempus",
+  "typ": "text",
+  "frage": "monere – Perfekt, 1. Sg.",
+  "loesung": "monui",
+  "erklaerung": "monere: monui, monuisti, monuit, monuimus, monuistis, monuerunt"
+ },
+ {
+  "id": "pf-monere-1",
+  "kategorie": "tempus",
+  "typ": "text",
+  "frage": "monere – Perfekt, 2. Sg.",
+  "loesung": "monuisti",
+  "erklaerung": "monere: monui, monuisti, monuit, monuimus, monuistis, monuerunt"
+ },
+ {
+  "id": "pf-monere-2",
+  "kategorie": "tempus",
+  "typ": "text",
+  "frage": "monere – Perfekt, 3. Sg.",
+  "loesung": "monuit",
+  "erklaerung": "monere: monui, monuisti, monuit, monuimus, monuistis, monuerunt"
+ },
+ {
+  "id": "pf-monere-3",
+  "kategorie": "tempus",
+  "typ": "text",
+  "frage": "monere – Perfekt, 1. Pl.",
+  "loesung": "monuimus",
+  "erklaerung": "monere: monui, monuisti, monuit, monuimus, monuistis, monuerunt"
+ },
+ {
+  "id": "pf-monere-4",
+  "kategorie": "tempus",
+  "typ": "text",
+  "frage": "monere – Perfekt, 2. Pl.",
+  "loesung": "monuistis",
+  "erklaerung": "monere: monui, monuisti, monuit, monuimus, monuistis, monuerunt"
+ },
+ {
+  "id": "pf-monere-5",
+  "kategorie": "tempus",
+  "typ": "text",
+  "frage": "monere – Perfekt, 3. Pl.",
+  "loesung": "monuerunt",
+  "erklaerung": "monere: monui, monuisti, monuit, monuimus, monuistis, monuerunt"
+ },
+ {
+  "id": "pf-convocare-0",
+  "kategorie": "tempus",
+  "typ": "text",
+  "frage": "convocare – Perfekt, 1. Sg.",
+  "loesung": "convocavi",
+  "erklaerung": "convocare: convocavi, convocavisti, convocavit, convocavimus, convocavistis, convocaverunt"
+ },
+ {
+  "id": "pf-convocare-1",
+  "kategorie": "tempus",
+  "typ": "text",
+  "frage": "convocare – Perfekt, 2. Sg.",
+  "loesung": "convocavisti",
+  "erklaerung": "convocare: convocavi, convocavisti, convocavit, convocavimus, convocavistis, convocaverunt"
+ },
+ {
+  "id": "pf-convocare-2",
+  "kategorie": "tempus",
+  "typ": "text",
+  "frage": "convocare – Perfekt, 3. Sg.",
+  "loesung": "convocavit",
+  "erklaerung": "convocare: convocavi, convocavisti, convocavit, convocavimus, convocavistis, convocaverunt"
+ },
+ {
+  "id": "pf-convocare-3",
+  "kategorie": "tempus",
+  "typ": "text",
+  "frage": "convocare – Perfekt, 1. Pl.",
+  "loesung": "convocavimus",
+  "erklaerung": "convocare: convocavi, convocavisti, convocavit, convocavimus, convocavistis, convocaverunt"
+ },
+ {
+  "id": "pf-convocare-4",
+  "kategorie": "tempus",
+  "typ": "text",
+  "frage": "convocare – Perfekt, 2. Pl.",
+  "loesung": "convocavistis",
+  "erklaerung": "convocare: convocavi, convocavisti, convocavit, convocavimus, convocavistis, convocaverunt"
+ },
+ {
+  "id": "pf-convocare-5",
+  "kategorie": "tempus",
+  "typ": "text",
+  "frage": "convocare – Perfekt, 3. Pl.",
+  "loesung": "convocaverunt",
+  "erklaerung": "convocare: convocavi, convocavisti, convocavit, convocavimus, convocavistis, convocaverunt"
+ },
+ {
+  "id": "pf-redire-0",
+  "kategorie": "tempus",
+  "typ": "text",
+  "frage": "redire – Perfekt, 1. Sg.",
+  "loesung": "redii",
+  "erklaerung": "redire: redii, rediisti, rediit, rediimus, rediistis, redierunt"
+ },
+ {
+  "id": "pf-redire-1",
+  "kategorie": "tempus",
+  "typ": "text",
+  "frage": "redire – Perfekt, 2. Sg.",
+  "loesung": "rediisti",
+  "erklaerung": "redire: redii, rediisti, rediit, rediimus, rediistis, redierunt"
+ },
+ {
+  "id": "pf-redire-2",
+  "kategorie": "tempus",
+  "typ": "text",
+  "frage": "redire – Perfekt, 3. Sg.",
+  "loesung": "rediit",
+  "erklaerung": "redire: redii, rediisti, rediit, rediimus, rediistis, redierunt"
+ },
+ {
+  "id": "pf-redire-3",
+  "kategorie": "tempus",
+  "typ": "text",
+  "frage": "redire – Perfekt, 1. Pl.",
+  "loesung": "rediimus",
+  "erklaerung": "redire: redii, rediisti, rediit, rediimus, rediistis, redierunt"
+ },
+ {
+  "id": "pf-redire-4",
+  "kategorie": "tempus",
+  "typ": "text",
+  "frage": "redire – Perfekt, 2. Pl.",
+  "loesung": "rediistis",
+  "erklaerung": "redire: redii, rediisti, rediit, rediimus, rediistis, redierunt"
+ },
+ {
+  "id": "pf-redire-5",
+  "kategorie": "tempus",
+  "typ": "text",
+  "frage": "redire – Perfekt, 3. Pl.",
+  "loesung": "redierunt",
+  "erklaerung": "redire: redii, rediisti, rediit, rediimus, rediistis, redierunt"
+ },
+ {
+  "id": "pf-capere-0",
+  "kategorie": "tempus",
+  "typ": "text",
+  "frage": "capere – Perfekt, 1. Sg.",
+  "loesung": "cepi",
+  "erklaerung": "capere: cepi, cepisti, cepit, cepimus, cepistis, ceperunt"
+ },
+ {
+  "id": "pf-capere-1",
+  "kategorie": "tempus",
+  "typ": "text",
+  "frage": "capere – Perfekt, 2. Sg.",
+  "loesung": "cepisti",
+  "erklaerung": "capere: cepi, cepisti, cepit, cepimus, cepistis, ceperunt"
+ },
+ {
+  "id": "pf-capere-2",
+  "kategorie": "tempus",
+  "typ": "text",
+  "frage": "capere – Perfekt, 3. Sg.",
+  "loesung": "cepit",
+  "erklaerung": "capere: cepi, cepisti, cepit, cepimus, cepistis, ceperunt"
+ },
+ {
+  "id": "pf-capere-3",
+  "kategorie": "tempus",
+  "typ": "text",
+  "frage": "capere – Perfekt, 1. Pl.",
+  "loesung": "cepimus",
+  "erklaerung": "capere: cepi, cepisti, cepit, cepimus, cepistis, ceperunt"
+ },
+ {
+  "id": "pf-capere-4",
+  "kategorie": "tempus",
+  "typ": "text",
+  "frage": "capere – Perfekt, 2. Pl.",
+  "loesung": "cepistis",
+  "erklaerung": "capere: cepi, cepisti, cepit, cepimus, cepistis, ceperunt"
+ },
+ {
+  "id": "pf-capere-5",
+  "kategorie": "tempus",
+  "typ": "text",
+  "frage": "capere – Perfekt, 3. Pl.",
+  "loesung": "ceperunt",
+  "erklaerung": "capere: cepi, cepisti, cepit, cepimus, cepistis, ceperunt"
+ },
+ {
+  "id": "sf-laudare",
+  "kategorie": "stamm",
+  "typ": "text",
+  "reihenfolge": true,
+  "frage": "Stammformen von „laudare“",
+  "loesung": "laudo, laudare, laudavi, laudatum",
+  "erklaerung": "laudare: laudo, laudare, laudavi, laudatum"
+ },
+ {
+  "id": "sf-manere",
+  "kategorie": "stamm",
+  "typ": "text",
+  "reihenfolge": true,
+  "frage": "Stammformen von „manere“",
+  "loesung": "maneo, manere, mansi, mansum",
+  "erklaerung": "manere: maneo, manere, mansi, mansum"
+ },
+ {
+  "id": "sf-invenire",
+  "kategorie": "stamm",
+  "typ": "text",
+  "reihenfolge": true,
+  "frage": "Stammformen von „invenire“",
+  "loesung": "invenio, invenire, inveni, inventum",
+  "erklaerung": "invenire: invenio, invenire, inveni, inventum"
+ },
+ {
+  "id": "sf-cognoscere",
+  "kategorie": "stamm",
+  "typ": "text",
+  "reihenfolge": true,
+  "frage": "Stammformen von „cognoscere“",
+  "loesung": "cognosco, cognoscere, cognovi, cognitum",
+  "erklaerung": "cognoscere: cognosco, cognoscere, cognovi, cognitum"
+ },
+ {
+  "id": "sf-decernere",
+  "kategorie": "stamm",
+  "typ": "text",
+  "reihenfolge": true,
+  "frage": "Stammformen von „decernere“",
+  "loesung": "decerno, decernere, decrevi, decretum",
+  "erklaerung": "decernere: decerno, decernere, decrevi, decretum"
+ },
+ {
+  "id": "sf-capere",
+  "kategorie": "stamm",
+  "typ": "text",
+  "reihenfolge": true,
+  "frage": "Stammformen von „capere“",
+  "loesung": "capio, capere, cepi, captum",
+  "erklaerung": "capere: capio, capere, cepi, captum"
+ },
+ {
+  "id": "sf-monere",
+  "kategorie": "stamm",
+  "typ": "text",
+  "reihenfolge": true,
+  "frage": "Stammformen von „monere“",
+  "loesung": "moneo, monere, monui, monitum",
+  "erklaerung": "monere: moneo, monere, monui, monitum"
+ },
+ {
+  "id": "sf-debere",
+  "kategorie": "stamm",
+  "typ": "text",
+  "reihenfolge": true,
+  "frage": "Stammformen von „debere“",
+  "loesung": "debeo, debere, debui, debitum",
+  "erklaerung": "debere: debeo, debere, debui, debitum"
+ },
+ {
+  "id": "sf-clamare",
+  "kategorie": "stamm",
+  "typ": "text",
+  "reihenfolge": true,
+  "frage": "Stammformen von „clamare“",
+  "loesung": "clamo, clamare, clamavi, clamatum",
+  "erklaerung": "clamare: clamo, clamare, clamavi, clamatum"
+ },
+ {
+  "id": "sf-convocare",
+  "kategorie": "stamm",
+  "typ": "text",
+  "reihenfolge": true,
+  "frage": "Stammformen von „convocare“",
+  "loesung": "convoco, convocare, convocavi, convocatum",
+  "erklaerung": "convocare: convoco, convocare, convocavi, convocatum"
+ },
+ {
+  "id": "sf-redire",
+  "kategorie": "stamm",
+  "typ": "text",
+  "reihenfolge": true,
+  "frage": "Stammformen von „redire“",
+  "loesung": "redeo, redire, redii, reditum",
+  "erklaerung": "redire: redeo, redire, redii, reditum"
+ },
+ {
+  "id": "sf-invitare",
+  "kategorie": "stamm",
+  "typ": "text",
+  "reihenfolge": true,
+  "frage": "Stammformen von „invitare“",
+  "loesung": "invito, invitare, invitavi, invitatum",
+  "erklaerung": "invitare: invito, invitare, invitavi, invitatum"
+ }
+]

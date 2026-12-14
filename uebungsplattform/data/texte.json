@@ -1,0 +1,40 @@
+[
+ {
+  "titel": "Bucephalus",
+  "text": "Multis viris iam in arenam coniectis Alexander adiit equumque conspexit. Statim naturam equi causamque ferocitatis novit. Tum equum ita collocavit, ut equus a sole turbatus oculos clauderet umbramque suam non iam videret. Umbra enim antea equum terruerat. Statim Alexander, plenus fiduciae sui, in equum ascendit – et Bucephalus laetus cum eo per campum ruit. Equo sic victo rex filium laudavit. Alexander enim non vi, sed consilio sapienti equum vicerat. Vere exeunte Bucephalus et Alexander amici iam erant.",
+  "fragen": [
+   {
+    "frage": "Warum lobt der König Alexander? (Deutsch, mit lateinischem Zitat)",
+    "muster": "Weil Alexander das Pferd nicht mit Gewalt, sondern mit Klugheit bezwungen hat.",
+    "zitat": "Alexander enim non vi, sed consilio sapienti equum vicerat."
+   },
+   {
+    "frage": "Warum ist das Pferd wild? (Deutsch, mit lateinischem Zitat)",
+    "muster": "Der eigene Schatten hatte das Pferd schon früher erschreckt.",
+    "zitat": "Umbra enim antea equum terruerat."
+   }
+  ],
+  "aussagen": [
+   {
+    "text": "Alexander sah, dass das Pferd die Männer abwarf.",
+    "richtig": false,
+    "erklaerung": "Die Männer waren schon vorher geworfen worden (iam … coniectis)."
+   },
+   {
+    "text": "Alexander war voller Selbstvertrauen.",
+    "richtig": true,
+    "erklaerung": "plenus fiduciae sui"
+   },
+   {
+    "text": "Das Pferd stürmte mit Alexander über das Feld.",
+    "richtig": true,
+    "erklaerung": "ruit per campum"
+   },
+   {
+    "text": "Alexander benannte eine Stadt nach seinem Pferd.",
+    "richtig": false,
+    "erklaerung": "Im Text nicht erwähnt."
+   }
+  ]
+ }
+]

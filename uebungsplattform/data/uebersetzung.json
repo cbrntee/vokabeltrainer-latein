@@ -1,0 +1,68 @@
+{
+ "titel": "Alexander der Große (1. Schulaufgabe)",
+ "saetze": [
+  {
+   "la": "1. Multis oppidis deletis Alexander exercitum Persarum vicit.",
+   "de": "Nachdem viele Städte zerstört worden waren, besiegte Alexander das Heer der Perser.",
+   "fallen": [
+    "Ablativus absolutus „multis oppidis deletis“ als nachdem-Satz übersetzen (PPP, nicht aktiv).",
+    "exercitum = Akkusativ-Objekt („das Heer“), nicht „mit dem Heer“.",
+    "Persarum = Gen. Pl. („der Perser“)."
+   ]
+  },
+  {
+   "la": "2. Cum Alexander decrevisset etiam Indiam capere, aliquis amicus regem monuit:",
+   "de": "Als Alexander beschlossen hatte, auch Indien zu erobern, mahnte ein gewisser Freund den König:",
+   "fallen": [
+    "cum + Konjunktiv Plusquamperfekt: „hatte beschlossen“, nicht „wollte“.",
+    "capere = erobern, nicht besiegen.",
+    "monuit = mahnte. Das Verb nicht auslassen."
+   ]
+  },
+  {
+   "la": "3. „Te auctore ad eum locum venimus et multos barbaros subegimus.",
+   "de": "„Auf deinen Rat kamen wir an jenen Ort und haben viele Barbaren unterworfen.“",
+   "fallen": [
+    "auctore = auf deinen Rat, nicht „gegen deinen Willen“ (das wäre invito).",
+    "subegimus = wir haben unterworfen (Perfekt 1. Pl.)."
+   ]
+  },
+  {
+   "la": "4. Nonne tu cognovisti nos nunc patriam desiderare? Hic consistere debemus, nam miserrimi sumus.“",
+   "de": "„Hast du nicht erkannt, dass wir jetzt die Heimat ersehnen? Hier müssen wir haltmachen, denn wir sind sehr elend.“",
+   "fallen": [
+    "cognovisti = du hast erkannt (Perfekt 2. Sg.), nicht „siehst“.",
+    "debemus = wir müssen.",
+    "miserrimi = sehr elend, nicht nur „traurig“."
+   ]
+  },
+  {
+   "la": "5. His verbis dictis Alexander omnes milites convocavit et ira commotus clamavit:",
+   "de": "Nachdem diese Worte gesprochen worden waren, rief Alexander alle Soldaten zusammen und rief zornig:",
+   "fallen": [
+    "His verbis dictis = Ablativus absolutus (PPP).",
+    "ira commotus = vor Zorn erregt.",
+    "convocavit (zusammenrufen) und clamavit (rufen) sind zwei Verben."
+   ]
+  },
+  {
+   "la": "6. „Nemo potentior est quam ego! Mox etiam regnum totius Asiae et Indiae capiemus.“",
+   "de": "„Niemand ist mächtiger als ich! Bald werden wir auch das Reich ganz Asiens und Indiens erobern.“",
+   "fallen": [
+    "totius Asiae = ganz Asiens (Genitiv), totius nicht auslassen.",
+    "regnum = das Reich, nicht auslassen.",
+    "capiemus = wir werden erobern (Futur)."
+   ]
+  },
+  {
+   "la": "7. At Alexandro invito Macedones tamen in patriam redierunt.",
+   "de": "„Aber gegen Alexanders Willen kehrten die Makedonen dennoch in die Heimat zurück.“",
+   "fallen": [
+    "At = aber, Gegensatz zum Vorigen.",
+    "invito = gegen den Willen (nicht einladen).",
+    "tamen = dennoch (nicht endlich).",
+    "redierunt = sie kehrten zurück (Perfekt 3. Pl.; Subjekt sind die Makedonen)."
+   ]
+  }
+ ]
+}

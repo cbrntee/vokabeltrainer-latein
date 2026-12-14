@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Latein-Übungsplattform</title>
+<style>
+:root{--bg:#f7f6f2;--card:#fff;--ink:#222;--mute:#666;--line:#ddd;--acc:#2f5d8a;--ok:#2e7d32;--okbg:#e6f4e7;--bad:#b23b3b;--badbg:#fbeaea;--warn:#8a6100;--warnbg:#fff6dc}
+@media (prefers-color-scheme: dark){:root{--bg:#1b1c1e;--card:#26282b;--ink:#eaeaea;--mute:#a4a4a4;--line:#3a3d41;--acc:#7fb0e0;--ok:#7bd38a;--okbg:#1f3a24;--bad:#ff8a8a;--badbg:#3d2222;--warn:#f0c76a;--warnbg:#3a3118}}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+header{padding:16px 20px;border-bottom:1px solid var(--line);background:var(--card)}
+h1{font-size:1.25rem;margin:0}
+header p{margin:4px 0 0;color:var(--mute);font-size:.9rem}
+nav{display:flex;flex-wrap:wrap;gap:6px;padding:10px 20px;background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:2}
+nav button{border:1px solid var(--line);background:transparent;color:var(--ink);padding:6px 12px;border-radius:999px;cursor:pointer;font-size:.9rem}
+nav button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+main{max-width:860px;margin:0 auto;padding:20px}
+section{display:none}
+section.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:14px}
+h2{font-size:1.1rem;margin:0 0 10px}
+h3{font-size:1rem;margin:14px 0 6px}
+.muted{color:var(--mute);font-size:.9rem}
+button.act{border:0;background:var(--acc);color:#fff;padding:8px 14px;border-radius:8px;cursor:pointer;font-size:.95rem;margin:4px 4px 4px 0}
+button.ghost{border:1px solid var(--line);background:transparent;color:var(--ink);padding:8px 14px;border-radius:8px;cursor:pointer;font-size:.95rem;margin:4px 4px 4px 0}
+button.ghost.on{border-color:var(--acc);color:var(--acc);font-weight:600}
+button:disabled{opacity:.4;cursor:default}
+.prompt{font-size:1.3rem;font-weight:600;margin:10px 0}
+.opts{display:grid;gap:8px;margin-top:10px}
+.opt{text-align:left;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:10px 12px;border-radius:8px;cursor:pointer;font-size:.97rem}
+.opt.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+.opt.bad{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+input.ans{width:100%;max-width:420px;font:inherit;font-size:1.1rem;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);margin-right:6px}
+.expl{margin-top:10px;padding:10px 12px;border-radius:8px;background:var(--warnbg);color:var(--ink);font-size:.95rem}
+textarea{width:100%;min-height:70px;font:inherit;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);resize:vertical}
+input[type=text],input[type=date]{width:100%;font:inherit;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+label.chk{display:flex;gap:8px;align-items:flex-start;margin:6px 0;cursor:pointer}
+.latin-block{font-size:1.05rem;font-weight:600;margin:0 0 8px}
+.sol{display:none;margin-top:10px;padding:10px 12px;border-radius:8px;background:var(--okbg)}
+.sol.show{display:block}
+.fall{margin-top:8px;font-size:.92rem;color:var(--warn)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.entry{border-bottom:1px solid var(--line);padding:8px 0}
+.entry:last-child{border-bottom:0}
+.tag{display:inline-block;font-size:.78rem;padding:1px 8px;border-radius:999px;background:var(--line);color:var(--ink);margin:2px 6px 2px 0}
+.src{font-size:.8rem;color:var(--mute)}
+</style>
+</head>
+<body>
+<header>
+  <h1>Latein-Übungsplattform</h1>
+  <p>Vokabeln, Grammatik, Übersetzungen. Neue Inhalte kommen über <code>data/</code> oder über „Neu aufnehmen“.</p>
+</header>
+<nav>
+  <button class="on" data-tab="vok">Vokabeln</button>
+  <button data-tab="gram">Grammatik</button>
+  <button data-tab="ueb">Übersetzen</button>
+  <button data-tab="text">Texte</button>
+  <button data-tab="neu">Neu aufnehmen</button>
+  <button data-tab="plan">Wochenplan</button>
+  <button data-tab="fehler">Fehlerheft</button>
+</nav>
+<main>
+
+<!-- VOKABELN -->
+<section id="vok" class="on">
+  <div class="card">
+    <h2>Vokabeltrainer</h2>
+    <p class="muted">Die Antwort wird eingetippt. Groß- und Kleinschreibung, Umlaute (ä = ae), Artikel und Satzzeichen werden nicht gewertet. Richtige Wörter kehren später zurück, falsche in der gleichen Runde.</p>
+    <div style="margin:8px 0">
+      <button class="ghost on" data-dir="both">Beides</button>
+      <button class="ghost" data-dir="ld">Latein → Deutsch</button>
+      <button class="ghost" data-dir="dl">Deutsch → Latein</button>
+    </div>
+    <div id="vStats" style="margin-bottom:8px"></div>
+    <div id="vRoot"><button class="act" id="vStart">Runde starten</button></div>
+  </div>
+</section>
+
+<!-- GRAMMATIK -->
+<section id="gram">
+  <div class="card">
+    <h2>Grammatik-Training</h2>
+    <p class="muted">Die Aufgaben stehen in <code>data/grammatik.json</code>. Antwortreihenfolge und Auswahloptionen werden bei jeder Runde neu gemischt.</p>
+    <div style="margin:8px 0" id="gCats"></div>
+    <div id="gStats" style="margin-bottom:8px"></div>
+    <div id="gRoot"><button class="act" id="gStart">Runde starten</button></div>
+  </div>
+  <div class="card">
+    <h2>So funktioniert die Wiederholung</h2>
+    <p class="muted">Jede richtige Antwort verschiebt eine Aufgabe nach hinten: nach 1, 2, 3, 5 und 8 Tagen. Eine falsche Antwort holt sie zurück und sie kommt am Ende der Runde noch einmal. Neue Aufgaben kommen nur in kleiner Zahl dazu.</p>
+  </div>
+</section>
+
+<!-- ÜBERSETZEN -->
+<section id="ueb">
+  <div class="card">
+    <h2 id="uebTitel">Übersetzungstraining</h2>
+    <p class="muted">Erst übersetzen, dann mit den Kästchen prüfen, dann die Musterlösung ansehen.</p>
+    <div id="uebBox"></div>
+  </div>
+</section>
+
+<!-- TEXTE -->
+<section id="text">
+  <div class="card" id="textBox"></div>
+</section>
+
+<!-- NEU AUFNEHMEN -->
+<section id="neu">
+  <div class="card">
+    <h2>Vokabeln aus einem Foto übernehmen</h2>
+    <p class="muted">Foto der Vokabelliste hochladen. Die Texterkennung läuft im Browser und funktioniert bei gedruckten Listen meist gut, bei Handschrift oft schlecht. Danach den Text prüfen und korrigieren: <strong>eine Zeile pro Wort, Format latein;deutsch</strong>.</p>
+    <input type="file" id="fotoIn" accept="image/*">
+    <div id="ocrStatus" class="muted" style="margin-top:6px"></div>
+    <textarea id="ocrText" style="margin-top:8px;min-height:140px" placeholder="Erkannter Text erscheint hier …"></textarea>
+    <div style="margin-top:8px">
+      <button class="act" id="ocrAdd">In meine Vokabeln übernehmen</button>
+      <button class="ghost" id="ocrCsv">Als CSV herunterladen</button>
+    </div>
+    <p class="muted" id="neuCount"></p>
+  </div>
+  <div class="card">
+    <h2>Grammatik und Übersetzungen</h2>
+    <p class="muted">Für Grammatikaufgaben und Übersetzungssätze ist ein Foto allein zu ungenau. Foto im Chat schicken; die Aufgaben werden dann strukturiert in <code>data/grammatik.json</code> bzw. <code>data/uebersetzung.json</code> ergänzt. Anleitung in der README.</p>
+  </div>
+</section>
+
+<!-- PLAN -->
+<section id="plan">
+  <div class="card">
+    <h2>Wochenplan bis zur Schulaufgabe</h2>
+    <p class="muted" id="countdown"></p>
+    <p class="muted">Die Ferientermine bitte im Schulkalender prüfen.</p>
+    <div id="planBox"></div>
+  </div>
+</section>
+
+<!-- FEHLERHEFT -->
+<section id="fehler">
+  <div class="card">
+    <h2>Fehlerheft</h2>
+    <p class="muted">Jeden Fehler notieren: Originalsatz, falsche Lösung, richtige Lösung und Grund.</p>
+    <input type="text" id="fAufgabe" placeholder="Aufgabe, z. B. Übersetzung Satz 3">
+    <div style="height:6px"></div>
+    <input type="text" id="fFalsch" placeholder="Falsch geschrieben / übersetzt">
+    <div style="height:6px"></div>
+    <input type="text" id="fRichtig" placeholder="Richtig">
+    <div style="height:6px"></div>
+    <input type="text" id="fGrund" placeholder="Grund">
+    <div style="margin-top:8px"><button class="act" id="fAdd">Eintrag hinzufügen</button></div>
+    <div id="fList" style="margin-top:14px"></div>
+  </div>
+</section>
+
+</main>
+
+<script>
+const $ = s => document.querySelector(s);
+const load = (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch(e){ return d; } };
+const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} };
+const shuffle = a => { a = a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+const esc = s => { const d=document.createElement('div'); d.textContent=String(s); return d.innerHTML; };
+const DAY = () => Math.floor(Date.now() / 86400000);
+const toggleSol = id => document.getElementById(id).classList.toggle('show');
+const DATA = {};
+
+document.querySelectorAll('nav button').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('nav button').forEach(x => x.classList.toggle('on', x === b));
+  document.querySelectorAll('section').forEach(s => s.classList.toggle('on', s.id === b.dataset.tab));
+}));
+
+/* ---------- Daten laden ---------- */
+function parseCSV(text){
+  const rows = [];
+  text.replace(/^﻿/, '').split(/\r?\n/).forEach(line => {
+    if(!line.trim()) return;
+    const cells = []; let cur = '', q = false;
+    for(const ch of line){
+      if(ch === '"'){ q = !q; }
+      else if(ch === ';' && !q){ cells.push(cur); cur = ''; }
+      else cur += ch;
+    }
+    cells.push(cur);
+    rows.push(cells.map(c => c.trim()));
+  });
+  const head = rows.shift();
+  return rows.map(r => Object.fromEntries(head.map((h,i) => [h, r[i] || ''])));
+}
+async function loadData(){
+  const [csv, gram, uebs, texte] = await Promise.all([
+    fetch('data/vokabeln.csv').then(r => r.text()),
+    fetch('data/grammatik.json').then(r => r.json()),
+    fetch('data/uebersetzung.json').then(r => r.json()),
+    fetch('data/texte.json').then(r => r.json())
+  ]);
+  DATA.vokabeln = parseCSV(csv);
+  DATA.grammatik = gram;
+  DATA.uebersetzung = uebs;
+  DATA.texte = texte;
+  DATA.neu = load('neu_vok', []);
+  initAll();
+}
+
+/* ---------- Antwortprüfung ---------- */
+function norm(s){
+  return String(s).toLowerCase().trim()
+    .replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss')
+    .replace(/[.!?;:]/g,'')
+    .replace(/^(der|die|das|ein|eine|einen|einem|einer|zu|to|the|a|an)\s+/,'')
+    .replace(/\s+/g,' ').trim();
+}
+function alternatives(s){
+  return String(s).split(/[|,\/]/).map(x => norm(x)).filter(Boolean);
+}
+function latinOK(val, lemma){
+  const u = norm(val); if(!u) return false;
+  const full = norm(lemma);
+  const first = norm(lemma.split(',')[0].replace(/\(.*\)/,'').trim());
+  return u === full || u === first;
+}
+function isCorrect(val, it){
+  const u = norm(val);
+  if(!u) return false;
+  if(it.reihenfolge){
+    const uu = u.split(',').map(s => s.trim()).filter(Boolean).join(', ');
+    const ee = it.loesung.split(',').map(s => norm(s)).join(', ');
+    return uu === ee;
+  }
+  return it.alts.includes(u);
+}
+
+/* ---------- Spaced Repetition (Box-System) ---------- */
+let sr = load('lat_sr', {});
+const NEXT = [0,1,2,3,5,8];
+const getSR = id => sr[id] || {b:0, d:0, seen:false};
+function gradeSR(id, ok){
+  const s = getSR(id);
+  const nb = ok ? Math.min(s.b + 1, 5) : 1;
+  sr[id] = {b: nb, d: DAY() + NEXT[nb], seen: true};
+  save('lat_sr', sr);
+}
+function buildSession(pool, n){
+  const today = DAY();
+  const due = shuffle(pool.filter(it => { const s = getSR(it.id); return s.seen && s.d <= today; }));
+  const fresh = shuffle(pool.filter(it => !getSR(it.id).seen));
+  const list = due.slice(0, n);
+  list.push(...fresh.slice(0, Math.max(0, Math.min(6, n - list.length))));
+  if(list.length < n){
+    const rest = shuffle(pool.filter(it => !list.includes(it)));
+    list.push(...rest.slice(0, n - list.length));
+  }
+  return shuffle(list);
+}
+function statsHTML(pool){
+  const today = DAY(); let neu = 0, due = 0; const box = [0,0,0,0,0,0];
+  pool.forEach(it => { const s = getSR(it.id); if(!s.seen) neu++; else { box[s.b]++; if(s.d <= today) due++; } });
+  return `<span class="tag">neu: ${neu}</span><span class="tag">heute fällig: ${due}</span><span class="tag">in Übung: ${box[1]+box[2]+box[3]+box[4]}</span><span class="tag">sicher: ${box[5]}</span>`;
+}
+
+/* ---------- Trainer ---------- */
+function makeTrainer(root, statsEl, getPool, startBtn){
+  let st = null;
+  function start(){
+    const pool = getPool();
+    statsEl.innerHTML = statsHTML(pool);
+    if(!pool.length){ root.innerHTML = '<p class="muted">Für diese Auswahl gibt es noch keine Aufgaben.</p>'; st = null; return; }
+    const q = buildSession(pool, 15);
+    st = {queue:q, i:0, ok:0, wrong:[], retry:false, cur:null, answered:false, total:q.length};
+    nextItem();
+  }
+  function nextItem(){
+    if(st.i >= st.queue.length){
+      if(st.wrong.length && !st.retry){ st.queue = st.wrong; st.wrong = []; st.retry = true; st.i = 0; }
+      else return finish();
+    }
+    st.cur = st.queue[st.i]; st.answered = false; render();
+  }
+  function advance(){ st.i++; nextItem(); }
+  function render(){
+    const it = st.cur;
+    let h = `<div class="muted">Aufgabe ${st.i+1} von ${st.queue.length}${st.retry ? ' · Wiederholung' : ''}${it.tag ? ' · ' + esc(it.tag) : ''}</div>`;
+    h += `<p class="prompt">${esc(it.q)}</p>`;
+    if(it.mode === 'choice'){
+      h += '<div class="opts">' + it.opts.map((o,i) => `<button class="opt" data-i="${i}">${esc(o)}</button>`).join('') + '</div>';
+    } else {
+      h += '<div><input class="ans" type="text" id="ansIn" autocomplete="off" placeholder="Antwort eingeben …"><button class="act" id="ansBtn">Prüfen</button></div>';
+    }
+    h += '<div id="fb"></div><div style="margin-top:10px"><button class="act" id="nextBtn" style="display:none">Weiter →</button></div>';
+    root.innerHTML = h;
+    if(it.mode === 'choice'){
+      root.querySelectorAll('.opt').forEach(b => b.onclick = () => answer(Number(b.dataset.i)));
+    } else {
+      const inp = root.querySelector('#ansIn'); inp.focus();
+      root.querySelector('#ansBtn').onclick = () => answer(inp.value);
+      inp.onkeydown = e => { if(e.key === 'Enter'){ e.preventDefault(); st.answered ? advance() : answer(inp.value); } };
+    }
+    root.querySelector('#nextBtn').onclick = () => { if(st.answered) advance(); };
+  }
+  function answer(val){
+    if(st.answered) return;
+    st.answered = true;
+    const it = st.cur;
+    const ok = it.mode === 'choice' ? val === it.ans : it.check(val);
+    gradeSR(it.id, ok);
+    if(ok){ if(!st.retry) st.ok++; } else st.wrong.push(it);
+    showFeedback(ok, it, val);
+  }
+  function showFeedback(ok, it, val){
+    if(it.mode === 'choice'){
+      root.querySelectorAll('.opt').forEach((b, i) => {
+        b.disabled = true;
+        if(i === it.ans) b.classList.add('ok');
+        else if(i === val && !ok) b.classList.add('bad');
+      });
+    } else {
+      const inp = root.querySelector('#ansIn');
+      inp.readOnly = true; inp.style.borderColor = ok ? 'var(--ok)' : 'var(--bad)';
+      root.querySelector('#ansBtn').style.display = 'none';
+    }
+    let fb = `<div class="expl">${ok ? '✓ Richtig. ' : '✗ Richtig wäre: '}<strong>${esc(it.answerText)}</strong>${it.expl ? '<br><span class="muted">' + esc(it.expl) + '</span>' : ''}</div>`;
+    if(!ok && it.mode !== 'choice') fb += ' <button class="ghost" id="ovr">Als richtig werten</button>';
+    root.querySelector('#fb').innerHTML = fb;
+    const ovr = root.querySelector('#ovr');
+    if(ovr) ovr.onclick = () => { gradeSR(it.id, true); st.wrong = st.wrong.filter(x => x !== it); if(!st.retry) st.ok++; showFeedback(true, it, val); };
+    root.querySelector('#nextBtn').style.display = 'inline-block';
+    root.querySelector('#nextBtn').focus();
+  }
+  function finish(){
+    const pct = Math.round(st.ok / st.total * 100);
+    root.innerHTML = `<p><strong>Runde beendet.</strong> Im ersten Durchgang ${st.ok} von ${st.total} richtig (${pct} %).</p>`
+      + (st.wrong.length ? '<p class="muted">Noch nicht sicher, kommt bald wieder:</p>' + st.wrong.map(w => `<div class="entry">${esc(w.q)} → <strong>${esc(w.answerText)}</strong></div>`).join('')
+                         : '<p class="muted">Alle Aufgaben dieser Runde sind jetzt richtig.</p>')
+      + '<div style="margin-top:12px"><button class="act" id="again">Neue Runde</button></div>';
+    statsEl.innerHTML = statsHTML(getPool());
+    root.querySelector('#again').onclick = start;
+  }
+  if(startBtn) startBtn.onclick = start;
+  return {start, refresh(){ statsEl.innerHTML = statsHTML(getPool()); }};
+}
+
+/* ---------- Vokabel-Pool ---------- */
+let vDir = 'both', vTrainer = null;
+function allVocab(){
+  return DATA.vokabeln.concat(DATA.neu.map(v => ({begriff:v.l, uebersetzung:v.d, lektion:'neu', notiz:''})));
+}
+function vocabPool(){
+  const items = [];
+  allVocab().forEach(v => {
+    const lemma = v.begriff, de = v.uebersetzung.replace(/\|/g,' / ');
+    const deAlts = alternatives(v.uebersetzung.replace(/\|/g, ','));
+    const extra = v.notiz ? ' · ' + v.notiz : '';
+    if(vDir !== 'dl') items.push({id:'vl-'+lemma, tag:'Latein → Deutsch', q:lemma, answerText:de, expl:(v.lektion ? 'Lektion ' + v.lektion : '') + extra,
+      check: val => deAlts.includes(norm(val)) || norm(val) === norm(de)});
+    if(vDir !== 'ld') items.push({id:'vd-'+lemma, tag:'Deutsch → Latein', q:de, answerText:lemma, expl:(v.lektion ? 'Lektion ' + v.lektion : '') + extra,
+      check: val => latinOK(val, lemma)});
+  });
+  return items;
+}
+function initVocab(){
+  vTrainer = makeTrainer($('#vRoot'), $('#vStats'), vocabPool, $('#vStart'));
+  document.querySelectorAll('[data-dir]').forEach(b => b.addEventListener('click', () => {
+    vDir = b.dataset.dir;
+    document.querySelectorAll('[data-dir]').forEach(x => x.classList.toggle('on', x === b));
+    $('#vStats').innerHTML = '';
+    $('#vRoot').innerHTML = '<button class="act" id="vStart">Runde starten</button>';
+    vTrainer = makeTrainer($('#vRoot'), $('#vStats'), vocabPool, $('#vStart'));
+  }));
+}
+
+/* ---------- Grammatik-Pool ---------- */
+let gCat = 'alle', gTrainer = null;
+function grammarPool(){
+  return DATA.grammatik.filter(g => gCat === 'alle' || g.kategorie === gCat).map(g => {
+    const alts = String(g.loesung).split('|').map(x => norm(x));
+    if(g.typ === 'auswahl'){
+      const opts = shuffle(g.optionen);
+      return {id:g.id, tag:'Auswahl', q:g.frage, mode:'choice', opts, ans:opts.indexOf(g.loesung), answerText:g.loesung, expl:g.erklaerung,
+        check:null};
+    }
+    return {id:g.id, tag:g.kategorie, q:g.frage, mode:'type', answerText:g.loesung, expl:g.erklaerung,
+      check: val => g.reihenfolge ? isCorrect(val, {reihenfolge:true, loesung:g.loesung}) : alts.includes(norm(val))};
+  });
+}
+function initGrammar(){
+  const cats = [['alle','Alles'],['partizip','Partizipien & Abl. abs.'],['kasus','Kasus'],['tempus','Perfekt'],['stamm','Stammformen']];
+  $('#gCats').innerHTML = cats.map(([k,l]) => `<button class="ghost ${k==='alle'?'on':''}" data-cat="${k}">${l}</button>`).join('');
+  gTrainer = makeTrainer($('#gRoot'), $('#gStats'), grammarPool, $('#gStart'));
+  document.querySelectorAll('[data-cat]').forEach(b => b.addEventListener('click', () => {
+    gCat = b.dataset.cat;
+    document.querySelectorAll('[data-cat]').forEach(x => x.classList.toggle('on', x === b));
+    $('#gStats').innerHTML = '';
+    $('#gRoot').innerHTML = '<button class="act" id="gStart">Runde starten</button>';
+    gTrainer = makeTrainer($('#gRoot'), $('#gStats'), grammarPool, $('#gStart'));
+  }));
+}
+
+/* ---------- Übersetzen ---------- */
+function initTrans(){
+  $('#uebTitel').textContent = 'Übersetzungstraining: ' + DATA.uebersetzung.titel;
+  $('#uebBox').innerHTML = DATA.uebersetzung.saetze.map((t,i) => `
+    <div class="card">
+      <p class="latin-block">${esc(t.la)}</p>
+      <textarea data-save="u${i}" placeholder="Deine Übersetzung"></textarea>
+      <h3>Prüfe dich selbst</h3>
+      <label class="chk"><input type="checkbox" data-chk="${i}-a"> Konstruktionen markiert (Abl. abs., Partizip, cum-Satz)</label>
+      <label class="chk"><input type="checkbox" data-chk="${i}-b"> Jede Form bestimmt (Kasus, Numerus, Tempus)</label>
+      <label class="chk"><input type="checkbox" data-chk="${i}-c"> Alle Wörter übersetzt, nichts ausgelassen</label>
+      <button class="ghost" onclick="toggleSol('m${i}')">Musterlösung</button>
+      <div class="sol" id="m${i}"><strong>${esc(t.de)}</strong><div class="fall">Typische Fallen:<br>${t.fallen.map(x => '• ' + esc(x)).join('<br>')}</div></div>
+    </div>`).join('');
+  document.querySelectorAll('[data-save]').forEach(el => {
+    const k = 'lat_' + el.dataset.save; el.value = load(k, ''); el.addEventListener('input', () => save(k, el.value));
+  });
+  document.querySelectorAll('[data-chk]').forEach(el => {
+    const k = 'lat_chk_' + el.dataset.chk; el.checked = load(k, false); el.addEventListener('change', () => save(k, el.checked));
+  });
+}
+
+/* ---------- Texte ---------- */
+function initTexte(){
+  $('#textBox').innerHTML = DATA.texte.map((t,ti) => `
+    <h2>Textverständnis: ${esc(t.titel)}</h2>
+    <div class="card"><p class="latin-block" style="font-weight:400;line-height:1.7">${esc(t.text)}</p></div>
+    ${t.fragen.map((f,i) => `
+      <h3>${esc(f.frage)}</h3>
+      <textarea data-save="tx${ti}-${i}"></textarea>
+      <p class="muted">Zitat: ${esc(f.zitat)}</p>
+      <button class="ghost" onclick="toggleSol('tx${ti}-${i}')">Musterlösung</button>
+      <div class="sol" id="tx${ti}-${i}">${esc(f.muster)}</div>`).join('')}
+    <h3>Welche Aussagen stimmen? (zwei richtige)</h3>
+    ${t.aussagen.map((a,i) => `<label class="chk"><input type="checkbox" name="aus${ti}" value="${i}"> ${esc(a.text)}</label>`).join('')}
+    <button class="act" onclick="checkAus(${ti})">Prüfen</button>
+    <div id="ausRes${ti}" class="expl" style="display:none"></div>`).join('');
+  document.querySelectorAll('#textBox [data-save]').forEach(el => {
+    const k = 'lat_' + el.dataset.save; el.value = load(k, ''); el.addEventListener('input', () => save(k, el.value));
+  });
+}
+function checkAus(ti){
+  const t = DATA.texte[ti];
+  const picked = [...document.querySelectorAll(`input[name=aus${ti}]:checked`)].map(x => Number(x.value)).sort().join(',');
+  const richtig = t.aussagen.map((a,i) => a.richtig ? i : -1).filter(i => i >= 0).join(',');
+  const res = $('#ausRes' + ti); res.style.display = 'block';
+  res.innerHTML = (picked === richtig ? '<strong>Richtig.</strong> ' : '<strong>Nicht ganz.</strong> ')
+    + t.aussagen.map(a => (a.richtig ? '✓ ' : '✗ ') + esc(a.text) + ' – ' + esc(a.erklaerung)).join('<br>');
+}
+
+/* ---------- Neu aufnehmen (Foto → Texterkennung) ---------- */
+function initNeu(){
+  $('#neuCount').textContent = DATA.neu.length + ' neue Vokabel(n) in diesem Browser gespeichert.';
+  $('#fotoIn').addEventListener('change', async e => {
+    const file = e.target.files[0]; if(!file) return;
+    $('#ocrStatus').textContent = 'Texterkennung läuft … (beim ersten Mal wird das Modul geladen)';
+    try {
+      if(!window.Tesseract){
+        await new Promise((ok, err) => { const s = document.createElement('script');
+          s.src = 'https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js'; s.onload = ok; s.onerror = err; document.head.appendChild(s); });
+      }
+      const { data } = await Tesseract.recognize(file, 'deu+lat');
+      $('#ocrText').value = data.text.split('\n').map(x => x.trim()).filter(Boolean).join('\n');
+      $('#ocrStatus').textContent = 'Fertig. Bitte Zeilen kontrollieren: latein;deutsch.';
+    } catch(err){
+      $('#ocrStatus').textContent = 'Texterkennung nicht möglich. Text bitte von Hand eintragen.';
+    }
+  });
+  $('#ocrAdd').onclick = () => {
+    const lines = $('#ocrText').value.split('\n').map(x => x.trim()).filter(x => x.includes(';'));
+    let added = 0;
+    lines.forEach(line => {
+      const [l, d] = line.split(';').map(x => x.trim());
+      if(l && d && !DATA.neu.some(v => v.l === l)){ DATA.neu.push({l, d}); added++; }
+    });
+    save('neu_vok', DATA.neu);
+    $('#ocrText').value = '';
+    $('#neuCount').textContent = DATA.neu.length + ' neue Vokabel(n) in diesem Browser gespeichert. (' + added + ' hinzugefügt)';
+    if(vTrainer) vTrainer.refresh();
+  };
+  $('#ocrCsv').onclick = () => {
+    const rows = ['begriff;uebersetzung;lektion;notiz'].concat(DATA.neu.map(v => `${v.l};${v.d};neu;`));
+    const blob = new Blob([rows.join('\n')], {type:'text/csv;charset=utf-8'});
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'neue-vokabeln.csv'; a.click();
+  };
+}
+
+/* ---------- Wochenplan ---------- */
+const PLAN = [
+ ["14.–20.12.","Gemeinsam die drei wichtigsten Fehlerquellen aus den Arbeiten anschauen"],
+ ["15.–20.12.","Grammatik-Training täglich 10 Minuten (Partizipien, Ablativus absolutus)"],
+ ["Ferien (Termine prüfen)","Täglich 15–20 Minuten Vokabeltrainer"],
+ ["Ferien","Zweimal Übersetzungssatz mit Zeitlimit"],
+ ["Sobald der Stoff feststeht","Neue Vokabeln über „Neu aufnehmen“ ergänzen, zwei Übersetzungssätze je Lektion"],
+ ["12.–18.01.","Wöchentlicher Mini-Test: 10 Vokabeln inkl. Stammformen"],
+ ["19.–22.01.","Probe-Schulaufgabe: 45 Minuten, Übersetzung plus Textverständnis"],
+ ["23.–25.01.","Fehler der Probe im Fehlerheft nacharbeiten"],
+ ["26.01.2027","Schulaufgabe"]
+];
+function renderPlan(){
+  const done = load('lat_plan', {});
+  $('#planBox').innerHTML = PLAN.map((p,i) => `<label class="chk"><input type="checkbox" data-p="${i}" ${done[i]?'checked':''}> <span><span class="tag">${esc(p[0])}</span>${esc(p[1])}</span></label>`).join('');
+  $('#planBox').querySelectorAll('[data-p]').forEach(cb => cb.addEventListener('change', e => { done[cb.dataset.p] = e.target.checked; save('lat_plan', done); }));
+  const days = Math.ceil((new Date('2027-01-26T00:00:00') - new Date()) / 86400000);
+  $('#countdown').textContent = days > 0 ? `Noch ${days} Tage bis zur Schulaufgabe am 26.01.2027.` : 'Die Schulaufgabe ist heute oder liegt in der Vergangenheit.';
+}
+
+/* ---------- Fehlerheft ---------- */
+let fehler = load('lat_fehler', []);
+function renderFehler(){
+  const box = $('#fList');
+  if(!fehler.length){ box.innerHTML = '<p class="muted">Noch keine Einträge.</p>'; return; }
+  box.innerHTML = fehler.map((f,i) => `<div class="entry"><div class="row"><strong>${esc(f.aufgabe || '(ohne Aufgabe)')}</strong><button class="ghost" data-del="${i}" style="padding:3px 10px">Löschen</button></div>
+    <div class="muted">Falsch: ${esc(f.falsch)}</div><div class="muted">Richtig: ${esc(f.richtig)}${f.grund ? ' – Grund: ' + esc(f.grund) : ''}</div></div>`).join('');
+  box.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { fehler.splice(Number(b.dataset.del), 1); save('lat_fehler', fehler); renderFehler(); });
+}
+$('#fAdd').onclick = () => {
+  const f = {aufgabe:$('#fAufgabe').value.trim(), falsch:$('#fFalsch').value.trim(), richtig:$('#fRichtig').value.trim(), grund:$('#fGrund').value.trim()};
+  if(!f.falsch && !f.richtig) return;
+  fehler.unshift(f); save('lat_fehler', fehler);
+  ['fAufgabe','fFalsch','fRichtig','fGrund'].forEach(id => $('#' + id).value = '');
+  renderFehler();
+};
+
+/* ---------- Start ---------- */
+function initAll(){
+  initVocab(); initGrammar(); initTrans(); initTexte(); initNeu(); renderPlan(); renderFehler();
+}
+loadData().catch(() => {
+  document.querySelector('main').insertAdjacentHTML('afterbegin', '<div class="card"><strong>Die Daten konnten nicht geladen werden.</strong><p class="muted">Bitte über GitHub Pages oder einen lokalen Webserver öffnen (z. B. <code>python3 -m http.server</code>), nicht per Doppelklick auf die Datei.</p></div>');
+});
+</script>
+</body>
+</html>
