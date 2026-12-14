@@ -248,6 +248,7 @@ function fail(msg) {
 function normalize(str) {
   return str.toLowerCase()
     .replace(/\([^)]*\)/g, ' ')
+    .replace(/\b(der|die|das|den|dem|des|ein|eine|einen|einem|einer)\b/g, ' ')
     .replace(/\/[-\wäöüßā-ȳ]+/gi, ' ')
     .replace(/[āăâ]/g, 'a').replace(/[ēĕê]/g, 'e').replace(/[īĭî]/g, 'i')
     .replace(/[ōŏô]/g, 'o').replace(/[ūŭû]/g, 'u')
